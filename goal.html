@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow Pro | Goal Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --bg: #070b14;
+            --sidebar: #0f172a;
+            --card: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: white; display: flex; height: 100vh; overflow: hidden; }
+
+        .sidebar { width: 260px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 30px 20px; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--text-dim); text-decoration: none; border-radius: 14px; margin-bottom: 8px; transition: 0.3s; }
+        .nav-item.active { background: rgba(56, 189, 248, 0.1); color: var(--primary); }
+
+        .main { flex: 1; overflow-y: auto; padding: 40px; }
+        
+        /* Goal Cards Grid */
+        .goals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; margin-top: 30px; }
+        
+        .goal-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 28px;
+            padding: 25px; position: relative; overflow: hidden; transition: 0.3s;
+        }
+        .goal-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        
+        .goal-type { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 15px; display: block; }
+        .goal-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        
+        .progress-container { margin: 20px 0; }
+        .progress-bar { height: 10px; background: rgba(255,255,255,0.05); border-radius: 20px; position: relative; }
+        .progress-fill { height: 100%; border-radius: 20px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+        
+        .goal-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-dim); }
+        
+        .add-goal-btn {
+            background: rgba(255,255,255,0.03); border: 2px dashed var(--border); border-radius: 28px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--text-dim); cursor: pointer; transition: 0.3s; min-height: 200px;
+        }
+        .add-goal-btn:hover { background: rgba(56, 189, 248, 0.05); border-color: var(--primary); color: white; }
+
+        .badge { padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 700; background: rgba(56, 189, 248, 0.1); color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 style="margin-bottom: 40px;"><i class="fas fa-bullseye" style="color:var(--primary)"></i> EduFlow</h2>
+        <nav>
+            <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="expense.html" class="nav-item"><i class="fas fa-wallet"></i> Expenses</a>
+            <a href="#" class="nav-item active"><i class="fas fa-flag-checkered"></i> Goal Planner</a>
+            <a href="#" class="nav-item"><i class="fas fa-calendar-alt"></i> Schedule</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1 style="font-size: 32px;">Goal Planner</h1>
+                <p style="color: var(--text-dim);">Set targets, track progress, and achieve more.</p>
+            </div>
+            <button style="background: var(--primary); color: #070b14; padding: 12px 25px; border: none; border-radius: 12px; font-weight: 800; cursor: pointer;">
+                New Goal +
+            </button>
+        </div>
+
+        <div class="goals-grid">
+            <div class="goal-card">
+                <span class="goal-type">Academics</span>
+                <div class="goal-title">Master Python for Data Science</div>
+                <p style="font-size: 13px; color: var(--text-dim);">Complete 12 modules and build 2 projects.</p>
+                
+                <div class="progress-container">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px;">
+                        <span>Progress</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+                </div>
+                
+                <div class="goal-footer">
+                    <span><i class="far fa-calendar"></i> Deadline: Apr 20</span>
+                    <span class="badge">9 Modules Done</span>
+                </div>
+            </div>
+
+            <div class="goal-card">
+                <span class="goal-type" style="color: #4ade80;">Savings</span>
+                <div class="goal-title">Buy MacBook Air M2</div>
+                <p style="font-size: 13px; color: var(--text-dim);">Save for the ultimate study machine.</p>
+                
+                <div class="progress-container">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px;">
+                        <span>Progress (Rs 65k / 150k)</span>
+                        <span>43%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 43%; background: #4ade80;"></div></div>
+                </div>
+                
+                <div class="goal-footer">
+                    <span><i class="far fa-clock"></i> 5 months left</span>
+                    <span class="badge" style="background:rgba(74,222,128,0.1); color:#4ade80;">In Progress</span>
+                </div>
+            </div>
+
+            <div class="goal-card">
+                <span class="goal-type" style="color: #fb923c;">Habit</span>
+                <div class="goal-title">Early Bird Routine</div>
+                <p style="font-size: 13px; color: var(--text-dim);">Wake up at 6:00 AM for 21 days straight.</p>
+                
+                <div class="progress-container">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px;">
+                        <span>Streak</span>
+                        <span>14 / 21 Days</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 66%; background: #fb923c;"></div></div>
+                </div>
+                
+                <div class="goal-footer">
+                    <span><i class="fas fa-fire"></i> 14 Day Streak!</span>
+                    <span class="badge" style="background:rgba(251,146,60,0.1); color:#fb923c;">Hot</span>
+                </div>
+            </div>
+
+            <div class="add-goal-btn">
+                <i class="fas fa-plus-circle" style="font-size: 30px; margin-bottom: 10px;"></i>
+                <p style="font-weight: 600;">Add Custom Goal</p>
+                <span style="font-size: 12px;">Personal, Academic or Financial</span>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

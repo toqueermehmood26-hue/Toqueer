@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow Pro | Next-Gen Student OS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--dark); color: white; overflow-x: hidden; }
+
+        /* --- PRELOADER ANIMATION --- */
+        #loader {
+            position: fixed; width: 100%; height: 100vh; background: var(--dark);
+            z-index: 9999; display: flex; justify-content: center; align-items: center;
+        }
+        .spinner {
+            width: 80px; height: 80px; border: 4px solid var(--glass);
+            border-top: 4px solid var(--primary); border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- BACKGROUND ANIMATED CIRCLES --- */
+        .circle-bg {
+            position: absolute; border-radius: 50%; filter: blur(100px); z-index: -1;
+            animation: float 20s infinite alternate; opacity: 0.4;
+        }
+        .c1 { width: 400px; height: 400px; background: var(--primary); top: -100px; right: -50px; }
+        .c2 { width: 300px; height: 300px; background: var(--secondary); bottom: 10%; left: -50px; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 100px) scale(1.2); }
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 8%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(20px);
+        }
+        .logo { font-size: 26px; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; align-items: center; 
+            justify-content: center; text-align: center; padding: 0 10%;
+        }
+        .hero h1 { 
+            font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; line-height: 1; 
+            margin-bottom: 25px; letter-spacing: -2px;
+        }
+        .hero h1 span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 1.2rem; color: #94a3b8; max-width: 650px; margin-bottom: 40px; }
+
+        .btn-group { display: flex; gap: 20px; }
+        .btn {
+            padding: 16px 35px; border-radius: 14px; font-weight: 700; 
+            text-decoration: none; transition: 0.4s; font-size: 1.1rem;
+        }
+        .btn-primary { 
+            background: var(--primary); color: var(--dark); 
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-5px); background: white; }
+
+        /* --- DASHBOARD MOCKUP --- */
+        .mockup-container {
+            width: 85%; margin: 0 auto; position: relative;
+            transform: perspective(1000px) rotateX(5deg);
+        }
+        .mockup-img {
+            width: 100%; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 50px 100px rgba(0,0,0,0.6);
+        }
+
+        /* --- FEATURES --- */
+        .features { padding: 120px 8%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .f-card {
+            background: var(--glass); padding: 40px; border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.05); transition: 0.4s;
+        }
+        .f-card:hover { background: rgba(255,255,255,0.06); border-color: var(--primary); }
+        .f-card i { font-size: 35px; color: var(--primary); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="loader"><div class="spinner"></div></div>
+
+    <div class="circle-bg c1"></div>
+    <div class="circle-bg c2"></div>
+
+    <nav>
+        <div class="logo">Edu<span>Flow</span> Pro</div>
+        <div style="display:flex; gap:30px; align-items:center">
+            <a href="login.html" style="color:white; text-decoration:none; font-weight:600">Login</a>
+            <a href="signup.html" class="btn btn-primary" style="padding:10px 25px">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 data-aos="fade-up">Master Your <span>Studies</span>,<br>Master Your <span>Wealth</span>.</h1>
+        <p data-aos="fade-up" data-aos-delay="200">The first AI-powered student dashboard that manages your university expenses and academic progress in one seamless experience.</p>
+        <div class="btn-group" data-aos="fade-up" data-aos-delay="400">
+            <a href="signup.html" class="btn btn-primary">Try for Free</a>
+            <a href="#" class="btn" style="border:1px solid var(--glass); color:white">Explore Features</a>
+        </div>
+    </section>
+
+    <div class="mockup-container" data-aos="zoom-in-up">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" class="mockup-img" alt="Dashboard View">
+    </div>
+
+    <section class="features">
+        <div class="f-card" data-aos="fade-right">
+            <i class="fas fa-chart-pie"></i>
+            <h3>Financial Insights</h3>
+            <p>Know exactly where your semester allowance goes with smart spending alerts.</p>
+        </div>
+        <div class="f-card" data-aos="fade-up">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>GPA Predictor</h3>
+            <p>Stay on top of your grades with our intelligent performance tracking system.</p>
+        </div>
+        <div class="f-card" data-aos="fade-left">
+            <i class="fas fa-brain"></i>
+            <h3>Focus AI</h3>
+            <p>Optimize your study hours with deep-focus timers and smart scheduling.</p>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Loader Control
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 1000);
+        });
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-quad'
+        });
+    </script>
+
+</body>
+</html>

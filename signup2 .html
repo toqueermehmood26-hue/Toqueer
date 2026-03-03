@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow Pro | Join the Revolution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --bg-dark: #070b14;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body {
+            background-color: var(--bg-dark);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* --- Floating Orbs Background --- */
+        .orb {
+            position: absolute; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.1), transparent 70%);
+            z-index: -1; border-radius: 50%; animation: float 20s infinite alternate;
+        }
+        .orb-1 { top: -250px; right: -100px; }
+        .orb-2 { bottom: -250px; left: -100px; background: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent 70%); }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-50px, 100px) rotate(20deg); }
+        }
+
+        /* --- Auth Wrapper --- */
+        .auth-wrapper {
+            display: flex; width: 1100px; height: 700px;
+            background: var(--glass); backdrop-filter: blur(40px);
+            border: 1px solid var(--border); border-radius: 40px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.7); overflow: hidden;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Left Side: Animated Info --- */
+        .info-panel {
+            flex: 1.2; background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, transparent 100%);
+            padding: 60px; display: flex; flex-direction: column; justify-content: space-between;
+            border-right: 1px solid var(--border);
+        }
+
+        .logo { font-size: 28px; font-weight: 800; }
+        .logo span { color: var(--primary); }
+
+        .scroller { height: 180px; overflow: hidden; margin-top: 40px; }
+        .scroll-content { animation: scrollUp 10s infinite linear; }
+        .scroll-content h2 { font-size: 40px; font-weight: 800; line-height: 1.2; margin-bottom: 50px; }
+        .scroll-content h2 span { color: var(--secondary); }
+
+        @keyframes scrollUp {
+            0% { transform: translateY(0); }
+            25% { transform: translateY(-100px); }
+            50% { transform: translateY(-200px); }
+            75% { transform: translateY(-300px); }
+            100% { transform: translateY(0); }
+        }
+
+        .benefits { list-style: none; margin-bottom: 30px; }
+        .benefits li { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; color: #94a3b8; font-size: 15px; }
+        .benefits li i { color: var(--primary); }
+
+        /* --- Right Side: Signup Form --- */
+        .form-panel { flex: 1; padding: 50px 60px; overflow-y: auto; }
+        .form-panel h3 { font-size: 26px; font-weight: 700; margin-bottom: 5px; }
+        .form-panel p { color: #94a3b8; margin-bottom: 30px; font-size: 14px; }
+
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .input-group { position: relative; margin-bottom: 18px; }
+        .input-group i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 14px; }
+        
+        input, select {
+            width: 100%; padding: 14px 15px 14px 48px; background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border); border-radius: 14px; color: white; transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary); background: rgba(255,255,255,0.08); outline: none; box-shadow: 0 0 15px rgba(56, 189, 248, 0.1); }
+
+        .terms { display: flex; align-items: center; gap: 10px; margin: 20px 0; font-size: 13px; color: #94a3b8; }
+        .terms input { width: auto; cursor: pointer; }
+
+        .btn-signup {
+            width: 100%; padding: 16px; background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #070b14; border: none; border-radius: 14px; font-weight: 800; font-size: 16px;
+            cursor: pointer; transition: 0.4s; margin-bottom: 20px;
+        }
+        .btn-signup:hover { transform: scale(1.02); filter: brightness(1.1); box-shadow: 0 20px 40px rgba(56, 189, 248, 0.2); }
+
+        .social-signup { display: flex; gap: 12px; }
+        .social-btn {
+            flex: 1; padding: 12px; background: var(--glass); border: 1px solid var(--border);
+            border-radius: 12px; color: white; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; gap: 8px; font-size: 14px; transition: 0.3s;
+        }
+        .social-btn:hover { background: rgba(255,255,255,0.1); }
+
+        .divider { text-align: center; margin: 20px 0; color: #64748b; font-size: 12px; position: relative; }
+        .divider::before, .divider::after { content: ""; position: absolute; top: 50%; width: 35%; height: 1px; background: var(--border); }
+        .divider::before { left: 0; } .divider::after { right: 0; }
+
+        /* Custom Scrollbar for Form */
+        .form-panel::-webkit-scrollbar { width: 5px; }
+        .form-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="auth-wrapper">
+        <div class="info-panel">
+            <div class="logo">Edu<span>Flow</span> Pro</div>
+            
+            <div class="scroller">
+                <div class="scroll-content">
+                    <h2>Your Journey<br><span>Starts Here.</span></h2>
+                    <h2>Built for<br><span>Students.</span></h2>
+                    <h2>Master Your<br><span>Budget.</span></h2>
+                    <h2>Your Journey<br><span>Starts Here.</span></h2>
+                </div>
+            </div>
+
+            <div>
+                <ul class="benefits">
+                    <li><i class="fas fa-check-circle"></i> No credit card required</li>
+                    <li><i class="fas fa-check-circle"></i> Unlimited expense tracking</li>
+                    <li><i class="fas fa-check-circle"></i> AI study recommendations</li>
+                </ul>
+                <p style="color: #64748b; font-size: 13px;">Join 5,000+ new students this month.</p>
+            </div>
+        </div>
+
+        <div class="form-panel">
+            <h3>Create Account</h3>
+            <p>Join the community of smart students.</p>
+
+            <form action="dashboard.html">
+                <div class="input-row">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="First Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-user-tag"></i>
+                        <input type="text" placeholder="Last Name" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-university"></i>
+                    <input type="text" placeholder="University Name">
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Create Password" required>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" required>
+                    <span>I agree to the <a href="#" style="color: var(--primary); text-decoration: none;">Terms of Service</a></span>
+                </div>
+
+                <button type="submit" class="btn-signup">Create My Free Account</button>
+            </form>
+
+            <div class="divider">SIGN UP WITH</div>
+
+            <div class="social-signup">
+                <button class="social-btn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" width="18"> Google
+                </button>
+                <button class="social-btn">
+                    <i class="fab fa-facebook" style="color: #1877f2; font-size: 18px;"></i> Facebook
+                </button>
+            </div>
+
+            <p style="text-align: center; margin-top: 30px; font-size: 14px; color: #94a3b8;">
+                Already have an account? <a href="login.html" style="color: var(--primary); text-decoration: none; font-weight: 700;">Login here</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

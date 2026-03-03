@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow Pro | Contact Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { --primary: #38bdf8; --secondary: #818cf8; --bg: #070b14; --glass: rgba(255, 255, 255, 0.03); --border: rgba(255, 255, 255, 0.1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg); color: white; display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+
+        .contact-wrapper { width: 1000px; display: grid; grid-template-columns: 1fr 1.5fr; background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 40px; overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,0.5); }
+        
+        .contact-info { background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 60px; color: #070b14; display: flex; flex-direction: column; justify-content: space-between; }
+        .contact-info h2 { font-size: 32px; font-weight: 800; }
+        .info-item { display: flex; align-items: center; gap: 15px; margin: 20px 0; font-weight: 600; }
+        .info-item i { font-size: 20px; }
+
+        .contact-form { padding: 60px; }
+        .contact-form h3 { font-size: 24px; margin-bottom: 30px; }
+        .input-group { margin-bottom: 20px; }
+        input, textarea { width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 15px; color: white; outline: none; }
+        input:focus, textarea:focus { border-color: var(--primary); }
+        .btn-send { width: 100%; padding: 16px; background: var(--primary); color: #070b14; border: none; border-radius: 15px; font-weight: 800; cursor: pointer; transition: 0.3s; }
+        .btn-send:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(56,189,248,0.3); }
+
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(0,0,0,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #070b14; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <div>
+                <h2>Get in Touch</h2>
+                <p style="margin-top:10px; opacity:0.8;">Humein bataein hum apki kaise madad kar sakte hain.</p>
+                <div class="info-item"><i class="fas fa-phone"></i> +92 300 1234567</div>
+                <div class="info-item"><i class="fas fa-envelope"></i> support@eduflow.pro</div>
+                <div class="info-item"><i class="fas fa-map-marker-alt"></i> Raiwind, Lahore, Pakistan</div>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="contact-form">
+            <h3>Send us a Message</h3>
+            <form>
+                <div class="input-group"><input type="text" placeholder="Full Name" required></div>
+                <div class="input-group"><input type="email" placeholder="Email Address" required></div>
+                <div class="input-group"><textarea rows="5" placeholder="Your Message..."></textarea></div>
+                <button type="submit" class="btn-send">Send Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

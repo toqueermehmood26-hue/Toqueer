@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow Pro | Secure Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --bg-dark: #070b14;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body {
+            background-color: var(--bg-dark);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* --- Animated Background Shapes --- */
+        .orb {
+            position: absolute; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15), transparent 70%);
+            z-index: -1; border-radius: 50%; animation: float 15s infinite alternate;
+        }
+        .orb-1 { top: -200px; left: -100px; }
+        .orb-2 { bottom: -200px; right: -100px; background: radial-gradient(circle, rgba(129, 140, 248, 0.15), transparent 70%); }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 50px); }
+        }
+
+        /* --- Main Layout --- */
+        .auth-wrapper {
+            display: flex; width: 1100px; height: 650px;
+            background: var(--glass); backdrop-filter: blur(30px);
+            border: 1px solid var(--border); border-radius: 40px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6); overflow: hidden;
+        }
+
+        /* --- Left Side: Vertical Text Animation --- */
+        .info-panel {
+            flex: 1.2; background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(0,0,0,0.2));
+            padding: 60px; position: relative; display: flex; flex-direction: column; overflow: hidden;
+        }
+        
+        .logo { font-size: 28px; font-weight: 800; margin-bottom: 50px; z-index: 2; }
+        .logo span { color: var(--primary); }
+
+        /* Scroller Styling */
+        .scroll-container {
+            height: 250px; overflow: hidden; position: relative; margin-top: 20px;
+        }
+        .scroll-text {
+            display: flex; flex-direction: column; animation: slideUp 12s infinite linear;
+        }
+        .scroll-text h2 {
+            font-size: 42px; line-height: 1.2; margin-bottom: 60px; font-weight: 800;
+        }
+        .scroll-text h2 span { color: var(--primary); }
+
+        @keyframes slideUp {
+            0% { transform: translateY(0); }
+            33% { transform: translateY(-110px); }
+            66% { transform: translateY(-220px); }
+            100% { transform: translateY(0); }
+        }
+
+        .visual-img {
+            margin-top: auto; width: 100%; border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4); opacity: 0.8;
+        }
+
+        /* --- Right Side: Form --- */
+        .form-panel {
+            flex: 1; padding: 60px; display: flex; flex-direction: column; justify-content: center;
+            background: rgba(255, 255, 255, 0.01);
+        }
+        .form-panel h3 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+        .form-panel p { color: #94a3b8; margin-bottom: 35px; font-size: 15px; }
+
+        .input-group { position: relative; margin-bottom: 20px; }
+        .input-group i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #64748b; }
+        input {
+            width: 100%; padding: 15px 15px 15px 50px; background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border); border-radius: 16px; color: white; transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary); background: rgba(255,255,255,0.1); outline: none; }
+
+        .extra-actions { display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 14px; }
+        .extra-actions a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+        .btn-submit {
+            width: 100%; padding: 16px; background: var(--primary); color: var(--bg-dark);
+            border: none; border-radius: 16px; font-weight: 800; font-size: 16px; cursor: pointer; transition: 0.3s;
+        }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(56, 189, 248, 0.3); }
+
+        /* Social Buttons */
+        .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        .social-btn {
+            padding: 12px; border: 1px solid var(--border); border-radius: 12px;
+            background: var(--glass); color: white; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; gap: 10px; font-weight: 600; transition: 0.3s;
+        }
+        .social-btn:hover { background: rgba(255,255,255,0.08); border-color: white; }
+
+        .divider { text-align: center; margin: 25px 0; color: #64748b; font-size: 12px; position: relative; }
+        .divider::before { content: ""; position: absolute; left: 0; top: 50%; width: 40%; height: 1px; background: var(--border); }
+        .divider::after { content: ""; position: absolute; right: 0; top: 50%; width: 40%; height: 1px; background: var(--border); }
+
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="auth-wrapper">
+        <div class="info-panel">
+            <div class="logo">Edu<span>Flow</span> Pro</div>
+            
+            <div class="scroll-container">
+                <div class="scroll-text">
+                    <h2>Track your <span>Study</span> Progress.</h2>
+                    <h2>Manage your <span>Daily</span> Expenses.</h2>
+                    <h2>Achieve your <span>Financial</span> Goals.</h2>
+                    <h2>Track your <span>Study</span> Progress.</h2>
+                </div>
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=80" class="visual-img" alt="Student Life">
+            
+            <p style="margin-top: 30px; color: #94a3b8; font-size: 14px;">Join 50k+ students globally managing their life smarter.</p>
+        </div>
+
+        <div class="form-panel">
+            <h3>Login to Dashboard</h3>
+            <p>Enter your details to continue your journey.</p>
+
+            <form action="dashboard.html">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+
+                <div class="extra-actions">
+                    <label style="color: #94a3b8;"><input type="checkbox"> Remember me</label>
+                    <a href="forgot.html">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-submit">Sign In Now</button>
+            </form>
+
+            <div class="divider">OR LOGIN WITH</div>
+
+            <div class="social-grid">
+                <button class="social-btn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" width="18"> Google
+                </button>
+                <button class="social-btn">
+                    <i class="fab fa-facebook" style="color: #1877f2; font-size: 20px;"></i> Facebook
+                </button>
+            </div>
+
+            <p style="text-align: center; margin-top: 30px; font-size: 14px; color: #94a3b8;">
+                New member? <a href="signup.html" style="color: var(--primary); text-decoration: none; font-weight: 700;">Create Account</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

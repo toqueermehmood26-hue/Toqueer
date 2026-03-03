@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About EduFlow | Our Vision & Mission</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --bg: #070b14;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg); color: white; overflow-x: hidden; line-height: 1.6; }
+
+        /* --- Animated Background --- */
+        .bg-glow {
+            position: fixed; width: 600px; height: 600px; background: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent 70%);
+            top: -200px; right: -100px; z-index: -1; border-radius: 50%;
+        }
+
+        /* --- Hero Section --- */
+        .hero-about {
+            height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 0 10%; background: linear-gradient(to bottom, rgba(7, 11, 20, 0), var(--bg));
+        }
+        .hero-about h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -2px; margin-bottom: 20px; }
+        .hero-about h1 span { background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* --- Vision & Mission Section --- */
+        .section { padding: 100px 10%; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        
+        .img-container { position: relative; }
+        .img-container img { width: 100%; border-radius: 40px; border: 1px solid var(--border); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .floating-badge {
+            position: absolute; bottom: -20px; right: -20px; background: var(--primary); color: #070b14;
+            padding: 20px 30px; border-radius: 20px; font-weight: 800; box-shadow: 0 15px 30px rgba(56, 189, 248, 0.4);
+        }
+
+        /* --- Values Cards --- */
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; }
+        .value-card {
+            background: var(--glass); padding: 40px; border-radius: 30px; border: 1px solid var(--border);
+            transition: 0.4s; backdrop-filter: blur(10px);
+        }
+        .value-card:hover { transform: translateY(-10px); border-color: var(--primary); background: rgba(255,255,255,0.06); }
+        .value-card i { font-size: 40px; color: var(--primary); margin-bottom: 20px; }
+
+        /* --- CEO Message Section --- */
+        .ceo-section {
+            background: var(--glass); border-radius: 50px; padding: 80px; margin: 100px 10%;
+            border: 1px solid var(--border); text-align: center;
+        }
+        .ceo-img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--primary); margin-bottom: 20px; }
+
+        /* --- Footer CTA --- */
+        .footer-cta { text-align: center; padding: 100px 10%; background: linear-gradient(to top, rgba(56, 189, 248, 0.05), transparent); }
+        .btn-main { padding: 18px 40px; background: var(--primary); color: #070b14; border-radius: 15px; font-weight: 800; text-decoration: none; display: inline-block; transition: 0.3s; }
+        .btn-main:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(56, 189, 248, 0.3); }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <section class="hero-about" data-aos="zoom-in">
+        <h1>Empowering the <span>Next Generation</span> of Students.</h1>
+        <p style="color: var(--text-dim); max-width: 700px; font-size: 1.2rem;">EduFlow Pro is more than just a tool—it's your academic and financial co-pilot. Built to bridge the gap between studies and smart money management.</p>
+    </section>
+
+    <section class="section grid-2">
+        <div class="img-container" data-aos="fade-right">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Students Collaboration">
+            <div class="floating-badge">Since 2024</div>
+        </div>
+        <div class="text-content" data-aos="fade-left">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Why We <span>Started</span> EduFlow?</h2>
+            <p style="color: var(--text-dim); margin-bottom: 20px;">Humein ehsas hua ke modern student life bohot complicated hai. Aik taraf mushkil parhai aur dusri taraf limited budget ka pressure. </p>
+            <p style="color: var(--text-dim);">Hum ne **Spendee**, **Mint**, aur **MyStudyLife** jaise bare platforms se seekha aur un sab ko mix karke aik aisi "All-in-One" app banayi jo khas Pakistan aur global students ke liye design ki gayi hai.</p>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.01);">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 50px;">Our Core <span>Values</span></h2>
+        <div class="values-grid">
+            <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-fingerprint"></i>
+                <h3>Privacy First</h3>
+                <p style="color: var(--text-dim); margin-top: 10px;">Aapka financial aur academic data 100% encrypted aur safe hai. Hum privacy par compromise nahi karte.</p>
+            </div>
+            <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-brain"></i>
+                <h3>AI Innovation</h3>
+                <p style="color: var(--text-dim); margin-top: 10px;">Humare smart algorithms aapki spending habits ko analyze karke aapko bachat ke naye tareeqay batate hain.</p>
+            </div>
+            <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-heart"></i>
+                <h3>Community</h3>
+                <p style="color: var(--text-dim); margin-top: 10px;">EduFlow sirf aik software nahi hai, yeh hazaron students ki aik aisi community hai jo behtar kal ki khwahishmand hai.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ceo-section" data-aos="flip-up">
+        <img src="https://ui-avatars.com/api/?name=MT&background=38bdf8&color=070b14&size=128" class="ceo-img" alt="Founder">
+        <h2 style="margin-bottom: 10px;">Message from the <span>Founder</span></h2>
+        <p style="font-style: italic; color: #cbd5e1; font-size: 1.3rem; max-width: 800px; margin: 0 auto;">"Mera khwab tha ke har student ke paas ek aisa dashboard ho jo use bataye ke uska waqt aur uska paisa kahan ja raha hai. EduFlow us khwab ki tabeer hai."</p>
+        <p style="margin-top: 20px; font-weight: 800; color: var(--primary);">Muhammad Toqueer, CEO @ EduFlow Pro</p>
+    </section>
+
+    <section class="footer-cta" data-aos="fade-up">
+        <h2>Ready to change your <span>Student Life?</span></h2>
+        <p style="color: var(--text-dim); margin-bottom: 30px; margin-top: 10px;">Join 50k+ students and take control today.</p>
+        <a href="signup.html" class="btn-main">Get Started for Free</a>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
